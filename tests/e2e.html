@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright 2026 MiniLM-JS Team -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>E2E-RUNNING</title>
+  <style>
+    body { background: #0d1217; color: #e7eef5; font: 13px/1.6 ui-monospace, monospace; padding: 16px; }
+    pre { white-space: pre-wrap; word-break: break-word; }
+    .hint { color: #7d8b99; }
+  </style>
+</head>
+<body>
+  <p class="hint">
+    真实模型 E2E：加载 model/30.34m_moe_modeb_2.5bpp，跑 1 条提示、贪心 8 token。
+    结果写入下方 &lt;pre id="out"&gt;，成功时 document.title = "E2E-DONE"，失败时 "E2E-FAIL"。
+  </p>
+  <pre id="out">status: running</pre>
+
+  <!--
+    e2e-main.js 由 scripts/build.sh 从 src/e2e-main.ts 打包（主线程跑同一套 runtime）。
+    为什么不是 Worker：--dump-dom --virtual-time-budget 的虚拟时间不等待 Worker/fetch，
+    dump 会提前发生；e2e-main 用同步 XHR + 同步反量化 + 同步贪心生成，整条链路在
+    模块脚本执行期间完成，虚拟时间没有机会插入。
+  -->
+  <script type="module" src="../dist/e2e-main.js"></script>
+
+  <script>
+    // 构建产物缺失时给出可读失败，而不是永远停在 running。
+    setTimeout(function () {
+      if (window.__E2E__) return;
+      if (window.__E2E_BOOT__) return;
+      var out = document.getElementById('out');
+      if (out) {
+        out.textContent = 'status: error\nmessage: 找不到 ../dist/e2e-main.js —— 先运行 scripts/build.sh';
+      }
+      document.title = 'E2E-FAIL';
+    }, 3000);
+  </script>
+</body>
+</html>

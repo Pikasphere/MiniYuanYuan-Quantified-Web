@@ -1,0 +1,9 @@
+# 评测夹具（CC BY-NC 4.0 衍生品，不入库；需要时用 tools/export_web_model.py 本地生成）
+ref/
+# 构建产物
+web/dist/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store

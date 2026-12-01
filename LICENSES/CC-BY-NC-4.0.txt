@@ -1,0 +1,7 @@
+Creative Commons Attribution-NonCommercial 4.0 International
+
+Official text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+This license applies to the models and weights provided in this repository, derived from or related to the original work of Deng (https://github.com/deng-cn/MiniYuanYuan).
+By using these materials, you agree to the non-commercial terms as defined by the license.
+Attribution to the original author (Deng) is required.

@@ -1,0 +1,21 @@
+{
+  "name": "miniyuanyuan-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MiniYuanYuan 30.34M MoE 2.5bpp browser inference runtime (TypeScript, CPU/FP32)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/test_runtime.mjs",
+    "test:all": "node --test tests/",
+    "build": "./scripts/build.sh",
+    "serve": "./scripts/serve.sh",
+    "e2e": "./tests/e2e-chrome.sh"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

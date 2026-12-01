@@ -1,0 +1,2397 @@
+{
+  "format": "miniyuanyuan-web/1",
+  "model_key": "30.34m_moe",
+  "created_at": "2026-12-01T06:35:09Z",
+  "quant": {
+    "method": "OBQ+RCO+GSQ Mode-B 2.5bpp G64",
+    "bpp": 2.425724637681159,
+    "group_size": 64,
+    "bits_histogram": {
+      "2": 88,
+      "3": 7,
+      "4": 25
+    },
+    "num_layers": 120
+  },
+  "config": {
+    "arch_type": "std_gqa_bicross_moe",
+    "vocab_size": 8302,
+    "hidden_size": 384,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 12,
+    "num_key_value_heads": 2,
+    "head_dim": 32,
+    "intermediate_size": 1152,
+    "ffn_share_group": 2,
+    "moe_groups": [
+      3,
+      4
+    ],
+    "num_experts": 6,
+    "moe_top_k": 2,
+    "moe_intermediate_size": 384,
+    "moe_bias_lr": 0.001,
+    "moe_bias_clamp": 1.0,
+    "moe_seq_aux_alpha": 0.0005,
+    "qbilinear_act1": "gelu",
+    "qbilinear_act2": "silu",
+    "use_native_gqa": true,
+    "resid_init_scale": true,
+    "mtp": 0,
+    "mtp_weights": [
+      0.2,
+      0.1
+    ],
+    "max_position_embeddings": 1088,
+    "rope_theta": 1000000.0,
+    "rope_scaling": null,
+    "rms_norm_eps": 1e-06,
+    "tie_word_embeddings": true,
+    "dropout": 0.0,
+    "eos_token_id": 3,
+    "attn_backend": "cudnn",
+    "grad_checkpoint": false
+  },
+  "layers": [
+    {
+      "name": "model.ffn_groups.0.down_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        1152
+      ],
+      "offset": 0,
+      "nbytes": 221184,
+      "scales_offset": 221184,
+      "scales_nbytes": 13824,
+      "perm_offset": 235008,
+      "perm_nbytes": 4608
+    },
+    {
+      "name": "model.ffn_groups.0.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        768
+      ],
+      "offset": 239616,
+      "nbytes": 221184,
+      "scales_offset": 460800,
+      "scales_nbytes": 27648,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.0.q",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 488448,
+      "nbytes": 147456,
+      "scales_offset": 635904,
+      "scales_nbytes": 9216,
+      "perm_offset": 645120,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.ffn_groups.0.up_proj",
+      "bits": 3,
+      "group_size": 64,
+      "shape": [
+        1152,
+        384
+      ],
+      "offset": 646656,
+      "nbytes": 165888,
+      "scales_offset": 812544,
+      "scales_nbytes": 13824,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.1.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        1152
+      ],
+      "offset": 826368,
+      "nbytes": 110592,
+      "scales_offset": 936960,
+      "scales_nbytes": 13824,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.1.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        768
+      ],
+      "offset": 950784,
+      "nbytes": 221184,
+      "scales_offset": 1171968,
+      "scales_nbytes": 27648,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.1.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 1199616,
+      "nbytes": 73728,
+      "scales_offset": 1273344,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.1.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        384
+      ],
+      "offset": 1282560,
+      "nbytes": 110592,
+      "scales_offset": 1393152,
+      "scales_nbytes": 13824,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.2.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        1152
+      ],
+      "offset": 1406976,
+      "nbytes": 110592,
+      "scales_offset": 1517568,
+      "scales_nbytes": 13824,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.2.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        768
+      ],
+      "offset": 1531392,
+      "nbytes": 221184,
+      "scales_offset": 1752576,
+      "scales_nbytes": 27648,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.2.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 1780224,
+      "nbytes": 73728,
+      "scales_offset": 1853952,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.2.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        384
+      ],
+      "offset": 1863168,
+      "nbytes": 110592,
+      "scales_offset": 1973760,
+      "scales_nbytes": 13824,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.0.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 1987584,
+      "nbytes": 36864,
+      "scales_offset": 2024448,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.0.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 2029056,
+      "nbytes": 73728,
+      "scales_offset": 2102784,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.0.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 2112000,
+      "nbytes": 73728,
+      "scales_offset": 2185728,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.0.up_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 2194944,
+      "nbytes": 73728,
+      "scales_offset": 2268672,
+      "scales_nbytes": 4608,
+      "perm_offset": 2273280,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.ffn_groups.3.experts.1.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 2274816,
+      "nbytes": 36864,
+      "scales_offset": 2311680,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.1.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 2316288,
+      "nbytes": 73728,
+      "scales_offset": 2390016,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.1.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 2399232,
+      "nbytes": 73728,
+      "scales_offset": 2472960,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.1.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 2482176,
+      "nbytes": 36864,
+      "scales_offset": 2519040,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.2.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 2523648,
+      "nbytes": 36864,
+      "scales_offset": 2560512,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.2.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 2565120,
+      "nbytes": 73728,
+      "scales_offset": 2638848,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.2.q",
+      "bits": 3,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 2648064,
+      "nbytes": 110592,
+      "scales_offset": 2758656,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.2.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 2767872,
+      "nbytes": 36864,
+      "scales_offset": 2804736,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.3.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 2809344,
+      "nbytes": 36864,
+      "scales_offset": 2846208,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.3.gate_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 2850816,
+      "nbytes": 147456,
+      "scales_offset": 2998272,
+      "scales_nbytes": 9216,
+      "perm_offset": 3007488,
+      "perm_nbytes": 3072
+    },
+    {
+      "name": "model.ffn_groups.3.experts.3.q",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 3010560,
+      "nbytes": 147456,
+      "scales_offset": 3158016,
+      "scales_nbytes": 9216,
+      "perm_offset": 3167232,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.ffn_groups.3.experts.3.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 3168768,
+      "nbytes": 36864,
+      "scales_offset": 3205632,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.4.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 3210240,
+      "nbytes": 36864,
+      "scales_offset": 3247104,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.4.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 3251712,
+      "nbytes": 73728,
+      "scales_offset": 3325440,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.4.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 3334656,
+      "nbytes": 73728,
+      "scales_offset": 3408384,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.4.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 3417600,
+      "nbytes": 36864,
+      "scales_offset": 3454464,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.5.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 3459072,
+      "nbytes": 36864,
+      "scales_offset": 3495936,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.5.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 3500544,
+      "nbytes": 73728,
+      "scales_offset": 3574272,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.experts.5.q",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 3583488,
+      "nbytes": 147456,
+      "scales_offset": 3730944,
+      "scales_nbytes": 9216,
+      "perm_offset": 3740160,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.ffn_groups.3.experts.5.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 3741696,
+      "nbytes": 36864,
+      "scales_offset": 3778560,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.shared.down_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        1152
+      ],
+      "offset": 3783168,
+      "nbytes": 221184,
+      "scales_offset": 4004352,
+      "scales_nbytes": 13824,
+      "perm_offset": 4018176,
+      "perm_nbytes": 4608
+    },
+    {
+      "name": "model.ffn_groups.3.shared.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        768
+      ],
+      "offset": 4022784,
+      "nbytes": 221184,
+      "scales_offset": 4243968,
+      "scales_nbytes": 27648,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.shared.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 4271616,
+      "nbytes": 73728,
+      "scales_offset": 4345344,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.3.shared.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        384
+      ],
+      "offset": 4354560,
+      "nbytes": 110592,
+      "scales_offset": 4465152,
+      "scales_nbytes": 13824,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.0.down_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 4478976,
+      "nbytes": 73728,
+      "scales_offset": 4552704,
+      "scales_nbytes": 4608,
+      "perm_offset": 4557312,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.ffn_groups.4.experts.0.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 4558848,
+      "nbytes": 73728,
+      "scales_offset": 4632576,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.0.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 4641792,
+      "nbytes": 73728,
+      "scales_offset": 4715520,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.0.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 4724736,
+      "nbytes": 36864,
+      "scales_offset": 4761600,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.1.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 4766208,
+      "nbytes": 36864,
+      "scales_offset": 4803072,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.1.gate_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 4807680,
+      "nbytes": 147456,
+      "scales_offset": 4955136,
+      "scales_nbytes": 9216,
+      "perm_offset": 4964352,
+      "perm_nbytes": 3072
+    },
+    {
+      "name": "model.ffn_groups.4.experts.1.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 4967424,
+      "nbytes": 73728,
+      "scales_offset": 5041152,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.1.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5050368,
+      "nbytes": 36864,
+      "scales_offset": 5087232,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.2.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5091840,
+      "nbytes": 36864,
+      "scales_offset": 5128704,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.2.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 5133312,
+      "nbytes": 73728,
+      "scales_offset": 5207040,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.2.q",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 5216256,
+      "nbytes": 147456,
+      "scales_offset": 5363712,
+      "scales_nbytes": 9216,
+      "perm_offset": 5372928,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.ffn_groups.4.experts.2.up_proj",
+      "bits": 3,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5374464,
+      "nbytes": 55296,
+      "scales_offset": 5429760,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.3.down_proj",
+      "bits": 3,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5434368,
+      "nbytes": 55296,
+      "scales_offset": 5489664,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.3.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 5494272,
+      "nbytes": 73728,
+      "scales_offset": 5568000,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.3.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 5577216,
+      "nbytes": 73728,
+      "scales_offset": 5650944,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.3.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5660160,
+      "nbytes": 36864,
+      "scales_offset": 5697024,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.4.down_proj",
+      "bits": 3,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5701632,
+      "nbytes": 55296,
+      "scales_offset": 5756928,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.4.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 5761536,
+      "nbytes": 73728,
+      "scales_offset": 5835264,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.4.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 5844480,
+      "nbytes": 73728,
+      "scales_offset": 5918208,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.4.up_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5927424,
+      "nbytes": 73728,
+      "scales_offset": 6001152,
+      "scales_nbytes": 4608,
+      "perm_offset": 6005760,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.ffn_groups.4.experts.5.down_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 6007296,
+      "nbytes": 36864,
+      "scales_offset": 6044160,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.5.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        768
+      ],
+      "offset": 6048768,
+      "nbytes": 73728,
+      "scales_offset": 6122496,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.5.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 6131712,
+      "nbytes": 73728,
+      "scales_offset": 6205440,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.experts.5.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 6214656,
+      "nbytes": 36864,
+      "scales_offset": 6251520,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.shared.down_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        1152
+      ],
+      "offset": 6256128,
+      "nbytes": 221184,
+      "scales_offset": 6477312,
+      "scales_nbytes": 13824,
+      "perm_offset": 6491136,
+      "perm_nbytes": 4608
+    },
+    {
+      "name": "model.ffn_groups.4.shared.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        768
+      ],
+      "offset": 6495744,
+      "nbytes": 221184,
+      "scales_offset": 6716928,
+      "scales_nbytes": 27648,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.4.shared.q",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 6744576,
+      "nbytes": 147456,
+      "scales_offset": 6892032,
+      "scales_nbytes": 9216,
+      "perm_offset": 6901248,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.ffn_groups.4.shared.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        384
+      ],
+      "offset": 6902784,
+      "nbytes": 110592,
+      "scales_offset": 7013376,
+      "scales_nbytes": 13824,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.5.down_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        1152
+      ],
+      "offset": 7027200,
+      "nbytes": 221184,
+      "scales_offset": 7248384,
+      "scales_nbytes": 13824,
+      "perm_offset": 7262208,
+      "perm_nbytes": 4608
+    },
+    {
+      "name": "model.ffn_groups.5.gate_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        768
+      ],
+      "offset": 7266816,
+      "nbytes": 221184,
+      "scales_offset": 7488000,
+      "scales_nbytes": 27648,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.5.q",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        768,
+        384
+      ],
+      "offset": 7515648,
+      "nbytes": 73728,
+      "scales_offset": 7589376,
+      "scales_nbytes": 9216,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.ffn_groups.5.up_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        1152,
+        384
+      ],
+      "offset": 7598592,
+      "nbytes": 110592,
+      "scales_offset": 7709184,
+      "scales_nbytes": 13824,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.0.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 7723008,
+      "nbytes": 6144,
+      "scales_offset": 7729152,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.0.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 7729920,
+      "nbytes": 36864,
+      "scales_offset": 7766784,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.0.self_attn.q_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 7771392,
+      "nbytes": 73728,
+      "scales_offset": 7845120,
+      "scales_nbytes": 4608,
+      "perm_offset": 7849728,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.0.self_attn.v_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 7851264,
+      "nbytes": 6144,
+      "scales_offset": 7857408,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.1.self_attn.k_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 7858176,
+      "nbytes": 12288,
+      "scales_offset": 7870464,
+      "scales_nbytes": 768,
+      "perm_offset": 7871232,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.1.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 7872768,
+      "nbytes": 36864,
+      "scales_offset": 7909632,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.1.self_attn.q_proj",
+      "bits": 3,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 7914240,
+      "nbytes": 55296,
+      "scales_offset": 7969536,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.1.self_attn.v_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 7974144,
+      "nbytes": 6144,
+      "scales_offset": 7980288,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.10.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 7981056,
+      "nbytes": 6144,
+      "scales_offset": 7987200,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.10.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 7987968,
+      "nbytes": 36864,
+      "scales_offset": 8024832,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.10.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8029440,
+      "nbytes": 36864,
+      "scales_offset": 8066304,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.10.self_attn.v_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8070912,
+      "nbytes": 12288,
+      "scales_offset": 8083200,
+      "scales_nbytes": 768,
+      "perm_offset": 8083968,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.11.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8085504,
+      "nbytes": 6144,
+      "scales_offset": 8091648,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.11.self_attn.o_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8092416,
+      "nbytes": 73728,
+      "scales_offset": 8166144,
+      "scales_nbytes": 4608,
+      "perm_offset": 8170752,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.11.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8172288,
+      "nbytes": 36864,
+      "scales_offset": 8209152,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.11.self_attn.v_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8213760,
+      "nbytes": 12288,
+      "scales_offset": 8226048,
+      "scales_nbytes": 768,
+      "perm_offset": 8226816,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.2.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8228352,
+      "nbytes": 6144,
+      "scales_offset": 8234496,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.2.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8235264,
+      "nbytes": 36864,
+      "scales_offset": 8272128,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.2.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8276736,
+      "nbytes": 36864,
+      "scales_offset": 8313600,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.2.self_attn.v_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8318208,
+      "nbytes": 6144,
+      "scales_offset": 8324352,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.3.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8325120,
+      "nbytes": 6144,
+      "scales_offset": 8331264,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.3.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8332032,
+      "nbytes": 36864,
+      "scales_offset": 8368896,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.3.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8373504,
+      "nbytes": 36864,
+      "scales_offset": 8410368,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.3.self_attn.v_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8414976,
+      "nbytes": 6144,
+      "scales_offset": 8421120,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.4.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8421888,
+      "nbytes": 6144,
+      "scales_offset": 8428032,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.4.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8428800,
+      "nbytes": 36864,
+      "scales_offset": 8465664,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.4.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8470272,
+      "nbytes": 36864,
+      "scales_offset": 8507136,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.4.self_attn.v_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8511744,
+      "nbytes": 6144,
+      "scales_offset": 8517888,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.5.self_attn.k_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8518656,
+      "nbytes": 12288,
+      "scales_offset": 8530944,
+      "scales_nbytes": 768,
+      "perm_offset": 8531712,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.5.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8533248,
+      "nbytes": 36864,
+      "scales_offset": 8570112,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.5.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8574720,
+      "nbytes": 36864,
+      "scales_offset": 8611584,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.5.self_attn.v_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8616192,
+      "nbytes": 12288,
+      "scales_offset": 8628480,
+      "scales_nbytes": 768,
+      "perm_offset": 8629248,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.6.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8630784,
+      "nbytes": 6144,
+      "scales_offset": 8636928,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.6.self_attn.o_proj",
+      "bits": 3,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8637696,
+      "nbytes": 55296,
+      "scales_offset": 8692992,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.6.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8697600,
+      "nbytes": 36864,
+      "scales_offset": 8734464,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.6.self_attn.v_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8739072,
+      "nbytes": 6144,
+      "scales_offset": 8745216,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.7.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8745984,
+      "nbytes": 6144,
+      "scales_offset": 8752128,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.7.self_attn.o_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8752896,
+      "nbytes": 73728,
+      "scales_offset": 8826624,
+      "scales_nbytes": 4608,
+      "perm_offset": 8831232,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.7.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8832768,
+      "nbytes": 36864,
+      "scales_offset": 8869632,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.7.self_attn.v_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8874240,
+      "nbytes": 6144,
+      "scales_offset": 8880384,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.8.self_attn.k_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 8881152,
+      "nbytes": 6144,
+      "scales_offset": 8887296,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.8.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8888064,
+      "nbytes": 36864,
+      "scales_offset": 8924928,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.8.self_attn.q_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 8929536,
+      "nbytes": 73728,
+      "scales_offset": 9003264,
+      "scales_nbytes": 4608,
+      "perm_offset": 9007872,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.8.self_attn.v_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 9009408,
+      "nbytes": 6144,
+      "scales_offset": 9015552,
+      "scales_nbytes": 768,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.9.self_attn.k_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 9016320,
+      "nbytes": 12288,
+      "scales_offset": 9028608,
+      "scales_nbytes": 768,
+      "perm_offset": 9029376,
+      "perm_nbytes": 1536
+    },
+    {
+      "name": "model.layers.9.self_attn.o_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 9030912,
+      "nbytes": 36864,
+      "scales_offset": 9067776,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.9.self_attn.q_proj",
+      "bits": 2,
+      "group_size": 64,
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 9072384,
+      "nbytes": 36864,
+      "scales_offset": 9109248,
+      "scales_nbytes": 4608,
+      "perm_offset": null,
+      "perm_nbytes": null
+    },
+    {
+      "name": "model.layers.9.self_attn.v_proj",
+      "bits": 4,
+      "group_size": 64,
+      "shape": [
+        64,
+        384
+      ],
+      "offset": 9113856,
+      "nbytes": 12288,
+      "scales_offset": 9126144,
+      "scales_nbytes": 768,
+      "perm_offset": 9126912,
+      "perm_nbytes": 1536
+    }
+  ],
+  "tensors": [
+    {
+      "name": "model.embed_tokens.weight",
+      "dtype": "float16",
+      "shape": [
+        8302,
+        384
+      ],
+      "offset": 9128448,
+      "nbytes": 6375936
+    },
+    {
+      "name": "model.layers.0.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15504384,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.0.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15505152,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.0.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15505920,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.0.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15505984,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.1.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15506048,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.1.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15506816,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.1.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15507584,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.1.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15507648,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.10.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15507712,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.10.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15508480,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.10.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15509248,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.10.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15509312,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.11.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15509376,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.11.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15510144,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.11.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15510912,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.11.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15510976,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.2.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15511040,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.2.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15511808,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.2.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15512576,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.2.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15512640,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.3.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15512704,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.3.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15513472,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.3.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15514240,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.3.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15514304,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.4.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15514368,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.4.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15515136,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.4.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15515904,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.4.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15515968,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.5.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15516032,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.5.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15516800,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.5.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15517568,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.5.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15517632,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.6.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15517696,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.6.moe_router.expert_bias",
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "offset": 15518464,
+      "nbytes": 24
+    },
+    {
+      "name": "model.layers.6.moe_router.proj.weight",
+      "dtype": "float32",
+      "shape": [
+        6,
+        384
+      ],
+      "offset": 15518488,
+      "nbytes": 9216
+    },
+    {
+      "name": "model.layers.6.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15527704,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.6.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15528472,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.6.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15528536,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.7.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15528600,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.7.moe_router.expert_bias",
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "offset": 15529368,
+      "nbytes": 24
+    },
+    {
+      "name": "model.layers.7.moe_router.proj.weight",
+      "dtype": "float32",
+      "shape": [
+        6,
+        384
+      ],
+      "offset": 15529392,
+      "nbytes": 9216
+    },
+    {
+      "name": "model.layers.7.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15538608,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.7.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15539376,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.7.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15539440,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.8.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15539504,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.8.moe_router.expert_bias",
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "offset": 15540272,
+      "nbytes": 24
+    },
+    {
+      "name": "model.layers.8.moe_router.proj.weight",
+      "dtype": "float32",
+      "shape": [
+        6,
+        384
+      ],
+      "offset": 15540296,
+      "nbytes": 9216
+    },
+    {
+      "name": "model.layers.8.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15549512,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.8.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15550280,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.8.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15550344,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.9.input_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15550408,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.9.moe_router.expert_bias",
+      "dtype": "float32",
+      "shape": [
+        6
+      ],
+      "offset": 15551176,
+      "nbytes": 24
+    },
+    {
+      "name": "model.layers.9.moe_router.proj.weight",
+      "dtype": "float32",
+      "shape": [
+        6,
+        384
+      ],
+      "offset": 15551200,
+      "nbytes": 9216
+    },
+    {
+      "name": "model.layers.9.post_attention_layernorm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15560416,
+      "nbytes": 768
+    },
+    {
+      "name": "model.layers.9.self_attn.k_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15561184,
+      "nbytes": 64
+    },
+    {
+      "name": "model.layers.9.self_attn.q_norm.weight",
+      "dtype": "float16",
+      "shape": [
+        32
+      ],
+      "offset": 15561248,
+      "nbytes": 64
+    },
+    {
+      "name": "model.norm.weight",
+      "dtype": "float16",
+      "shape": [
+        384
+      ],
+      "offset": 15561312,
+      "nbytes": 768
+    }
+  ],
+  "tied": {
+    "lm_head.weight": "model.embed_tokens.weight"
+  },
+  "license": {
+    "name": "CC BY-NC 4.0",
+    "spdx": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "attribution": "Deng (https://github.com/deng-cn/MiniYuanYuan)",
+    "commercial_use": false,
+    "modification": "经 GSQ-RCO 量化修改"
+  }
+}

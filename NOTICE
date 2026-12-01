@@ -1,0 +1,188 @@
+MiniYuanYuan-Web
+Copyright 2026 MiniLM-JS Team
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE and
+LICENSES/Apache-2.0.txt), with the exception of the `model/` and `ref/`
+directories, which are governed by CC BY-NC 4.0 (see LICENSES/CC-BY-NC-4.0.txt)
+and are derivative works of the non-commercial MiniYuanYuan model.
+See LICENSING.md for the full directory-to-license mapping.
+
+================================================================================
+THIRD-PARTY COMPONENTS AND ATTRIBUTION
+================================================================================
+
+This project incorporates algorithms, designs and reference-implementation
+behaviour from the following works. Their notices are reproduced below as
+required by Apache License 2.0, Section 4.
+
+--------------------------------------------------------------------------------
+1. MiniYuanYuan
+--------------------------------------------------------------------------------
+Copyright (c) Deng
+Source: https://github.com/deng-cn/MiniYuanYuan
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)
+
+The upstream MiniYuanYuan model architecture, configuration, tokenizer
+specification and pretrained weights are used at runtime and as weight-derived
+inputs only. No upstream model source module, training corpus or vocabulary
+file is copied into the Apache-2.0 code tree. The `model/` and `ref/`
+directories contain only locally produced derivative artifacts (weights.bin,
+tokenizer.json, parity/CE fixtures) and remain under CC BY-NC 4.0, for
+non-commercial use only, with attribution to Deng and a statement that they
+were modified by GSQ-RCO quantization.
+
+--------------------------------------------------------------------------------
+2. GSQ — Gumbel Softmax Quantization
+--------------------------------------------------------------------------------
+Copyright (c) IST-DASLab
+Source: https://github.com/IST-DASLab/GSQ
+License: Apache License, Version 2.0 (LICENSES/Apache-2.0.txt)
+
+Modified by MiniLM-JS Team, 2026-12-01.
+
+This repository consumes packed weights produced by the GSQ-RCO pipeline, whose
+GSQ refinement stage follows the Gumbel-Softmax scalar quantization scheme
+described by GSQ. The browser runtime does not include or invoke the upstream
+GSQ trainer. The packed-code layout it reads (INT2 / INT3 / INT4 / ternary
+codes, per-row bytes, group-size scale columns, float16 scales) follows the
+GSQ-RCO packing format, which is itself distributed under Apache-2.0. The
+relevant behaviour was re-implemented as dependency-free TypeScript:
+  * no CUDA / vLLM / HuggingFace / transformers / wandb / humming-kernels
+    dependency (the upstream GSQ trainer requires those);
+  * no training or refinement loop is present: only decoding of already-packed
+    integer codes and scales is implemented in the browser;
+  * packed rows are unpacked with typed arrays into FP32 weights once at load
+    time, instead of on-the-fly GPU kernels;
+  * row-tail padding codes (`q = 0`) are truncated per `cols`, and group scales
+    are applied per group_size, matching the export contract in
+    `docs/web_format.md` sections 2-3.
+
+--------------------------------------------------------------------------------
+3. RCO — Riemannian Constrained Optimization
+--------------------------------------------------------------------------------
+Copyright 2026 Michael Helcig (ETH Zurich) and Dan Alistarh (IST Austria)
+Source: https://github.com/IST-DASLab/RCO
+License: Apache License, Version 2.0 (LICENSES/Apache-2.0.txt)
+Citation: Helcig and Alistarh, "Model Compression with Exact Budget Constraints
+          via Riemannian Manifolds", arXiv:2605.00649 (2026)
+
+Modified by MiniLM-JS Team, 2026-12-01.
+
+The mixed INT2/INT3/INT4 assignment consumed by this repository was produced by
+the upstream RCO budget-manifold search (through GSQ-RCO). No RCO search code
+(manifold projection, MCKP solver, sensitivity initialisation) is copied into
+this repository. What the browser runtime does implement, because the packed
+format requires it, is the consumer side of RCO's act-order permutation:
+  * the inverse permutation (`inv[perm[j]] = j`) is computed at package load,
+    after which scales are gathered in the original column order;
+  * unpermuted weights are reconstructed for the BiCrossGateFFN + MoE GEMV
+    kernels;
+  * the runtime has no GPU, no distributed training and no optimizer state,
+    unlike the upstream RCO implementation.
+
+--------------------------------------------------------------------------------
+4. GSQ-RCO-eval
+--------------------------------------------------------------------------------
+Copyright (c) IST-DASLab
+Source: https://github.com/IST-DASLab/GSQ-RCO-eval
+License: Apache License, Version 2.0 (LICENSES/Apache-2.0.txt)
+
+Modified by MiniLM-JS Team, 2026-12-01.
+
+The acceptance methodology (held-out assistant-only CE/PPL, logits KL and Top-1
+fidelity, generation health, size audit) follows GSQ-RCO-eval. The evaluation
+code in `tests/` and the reference fixtures in `ref/` are a rewrite for the
+browser runtime:
+  * metrics are recomputed in TypeScript over a browser/Node forward pass,
+    against float16 logits fixtures produced locally by the exporter;
+  * no upstream dataset, prompt bank, vocabulary or result file is copied into
+    this repository; the 30 held-out rows are extracted from the upstream
+    corpus at test time into `/tmp` only and are never committed;
+  * the JSON report schema and the runtime/native comparison script differ
+    from the upstream evaluation harness.
+
+--------------------------------------------------------------------------------
+5. OBQ / GPTQ prior
+--------------------------------------------------------------------------------
+Copyright (c) IST-DASLab (OBQ, GPTQ reference implementations)
+Sources: https://github.com/IST-DASLab/gptq
+         https://github.com/IST-DASLab/OBQ
+         https://github.com/IST-DASLab/RCO  (src/quant/fast_obq.py)
+License: Apache License, Version 2.0 (LICENSES/Apache-2.0.txt)
+
+The packed weights were produced with the second-order Hessian-based OBQ/GPTQ
+prior. This repository contains no OBQ/GPTQ quantizer code; it only reads the
+resulting packed tensors and the act-order permutations they carry.
+
+--------------------------------------------------------------------------------
+6. Lion optimiser (not included in this repository)
+--------------------------------------------------------------------------------
+Copyright 2023 Google Research (Lion: EvoLved Sign Momentum)
+Paper: Chen et al., "Symbolic Discovery of Optimization Algorithms",
+       arXiv:2302.06675 (2023)
+Source: https://github.com/lucidrains/lion-pytorch (Apache License 2.0)
+
+The browser runtime has no training or refinement path, so the Lion optimiser
+is not included. It remains relevant only to the upstream GSQ-RCO pipeline that
+produced the quantized package.
+
+================================================================================
+MODIFICATION STATEMENT — BROWSER REWRITE OF THE PACKED INFERENCE PATH
+================================================================================
+
+`src/runtime/**`, `src/worker-entry.ts` and `tools/export_web_model.py` are a
+TypeScript/Python rewrite of the GSQ-RCO packed inference and export path, not a
+copy of the upstream Python modules. The rewrite covers:
+
+* INT2 / INT3 / INT4 / ternary code unpacking exactly as specified by the
+  GSQ-RCO packing format (`docs/web_format.md` section 3): code bit layout,
+  neutral row-tail codes, per-group float16 scales and 4-byte-aligned tensor
+  offsets; re-implemented with typed arrays;
+* act-order (permutation) inverse mapping — `inv[perm[j]] = j` is computed at
+  load time and scales are gathered in original column order, whereas the
+  upstream Python path applies the permutation at a different stage;
+* BiCrossGateFFN shared-FFN and MoE forward semantics (RMSNorm, RoPE, GQA with
+  KV cache, sigmoid router + top-2 experts + per-layer expert bias, tied LM
+  head), re-derived from `docs/web_format.md` section 5 and re-implemented as
+  scalar CPU kernels;
+* browser-specific architecture that does not exist upstream:
+  - zero runtime dependencies: no CUDA, no torch, no ONNX Runtime, no WASM,
+    no CDN and no backend API;
+  - one-shot dequantization to FP32 (~115.7 MiB) followed by scalar GEMV
+    kernels, instead of quantized GPU kernels;
+  - a Web Worker boundary plus the postMessage streaming protocol
+    (`docs/web_format.md` section 7: init/generate/abort,
+    progress/token/done/error), including abort handling and chunked prefill
+    with progress reporting;
+  - sampling (temperature / top-p / repetition penalty / no-repeat n-gram)
+    re-implemented from the native deploy engine semantics;
+  - a dependency-free longest-match tokenizer over the 8,302-token vocabulary,
+    instead of the Python tokenizer module;
+  - a single-file browser bundle produced by esbuild.
+
+Function and class structure therefore differs substantially from the upstream
+Python implementation; the bit layout, quantization semantics and forward-pass
+numerics are retained.
+
+================================================================================
+CHANGE LOG FOR THIS REPOSITORY
+================================================================================
+2026-12-01  Initial public engineering release: browser inference runtime for
+            the MiniYuanYuan 30.34M MoE GSQ-RCO Mode-B 2.5bpp package
+            (INT2/INT3/INT4/ternary dequantization, BiCrossGateFFN + MoE
+            forward, GQA/RoPE/KV cache, sampling, Web Worker streaming
+            protocol), static chat page, esbuild build and static serving
+            scripts, Node and Chrome acceptance tests. Engineering code is
+            Apache-2.0 (same license as upstream GSQ / RCO / GSQ-RCO); model
+            and reference fixtures under `model/` and `ref/` remain CC BY-NC
+            4.0. Explicit SPDX headers were added to every source file and to
+            the bundled `web/dist/*.js` artifacts.
+
+================================================================================
+BUILD-TIME DEPENDENCIES
+================================================================================
+esbuild (https://github.com/evanw/esbuild) is the only development dependency,
+distributed under the MIT License. It is used at build time only
+(`scripts/build.sh`) to bundle the TypeScript sources into `web/dist/*.js`; it
+is not part of the served runtime and is not redistributed with the browser
+bundle. `LICENSE` and `LICENSES/` do not apply to esbuild itself.

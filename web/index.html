@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="MiniYuanYuan 30.34M MoE 2.5bpp 纯前端推理：模型下载、反量化与生成全部在浏览器 Worker 内完成，零后端。">
+  <title>MiniYuanYuan · 30M 2.5bpp 纯前端</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313191f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235eead4'%3E%E5%85%83%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">元</span>
+        <div class="brand-text">
+          <h1>MiniYuanYuan</h1>
+          <p class="sub">30.34M MoE · 2.5bpp · 浏览器内推理</p>
+        </div>
+      </div>
+
+      <div class="statusbar" id="statusbar" role="status" aria-live="polite" aria-atomic="true">
+        <span class="dot" id="status-dot" data-state="loading" aria-hidden="true"></span>
+        <span class="status-text" id="status-text">正在启动推理 Worker…</span>
+        <span class="chip" id="chip-backend" hidden></span>
+        <span class="chip" id="chip-tps" hidden title="上一轮生成速度"></span>
+        <span class="chip" id="chip-prompt" hidden title="上一轮提示 token 数"></span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="reload" class="btn btn-ghost" type="button"
+                title="重新创建 Worker 并重新加载模型">重新加载</button>
+      </div>
+    </header>
+
+    <div class="progress" id="progress" hidden aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="modelinfo" id="modelinfo" aria-label="模型信息">
+      <div class="stat">
+        <span class="stat-label">模型</span>
+        <span class="stat-value" id="info-model">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">量化</span>
+        <span class="stat-value" id="info-bpp">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">体积</span>
+        <span class="stat-value" id="info-bytes">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">词表</span>
+        <span class="stat-value" id="info-vocab">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">后端</span>
+        <span class="stat-value" id="info-backend">—</span>
+      </div>
+    </div>
+
+    <div id="banner" class="banner" role="alert" hidden>
+      <span class="banner-icon" aria-hidden="true">!</span>
+      <span class="banner-text" id="banner-text"></span>
+      <button id="banner-action" class="btn btn-ghost" type="button" hidden></button>
+      <button id="banner-close" class="icon-btn" type="button" aria-label="关闭提示">×</button>
+    </div>
+
+    <details class="params" id="params">
+      <summary>
+        <span class="params-title">参数设置</span>
+        <span class="params-summary" id="params-summary">T 0.7 · p 0.90 · 128</span>
+      </summary>
+      <div class="params-grid">
+        <div class="field">
+          <label for="temp-range">temperature <output id="temp-val" for="temp-range">0.7</output></label>
+          <input id="temp-range" type="range" min="0" max="2" step="0.1" value="0.7"
+                 aria-label="temperature，采样温度，范围 0 到 2">
+          <p class="field-hint">越低越确定，越高越随机。</p>
+        </div>
+        <div class="field">
+          <label for="topp-range">top_p <output id="topp-val" for="topp-range">0.90</output></label>
+          <input id="topp-range" type="range" min="0.05" max="1" step="0.05" value="0.9"
+                 aria-label="top_p，核采样概率阈值，范围 0.05 到 1">
+          <p class="field-hint">只从累计概率前 p 的词里采样。</p>
+        </div>
+        <div class="field">
+          <label for="maxtok-input">max_tokens <output id="maxtok-val" for="maxtok-input">128</output></label>
+          <input id="maxtok-input" type="number" min="1" max="512" step="1" value="128" inputmode="numeric"
+                 aria-label="max_tokens，单次回复最大 token 数">
+          <p class="field-hint">单次回复上限，1–512。</p>
+        </div>
+        <div class="field">
+          <label for="ctx-input">上下文长度 <output id="ctx-val" for="ctx-input">4</output></label>
+          <input id="ctx-input" type="number" min="1" max="20" step="1" value="4" inputmode="numeric"
+                 aria-label="上下文长度，携带最近多少轮对话">
+          <p class="field-hint">随请求携带最近 N 轮对话（1–20）。</p>
+        </div>
+        <div class="field field-wide">
+          <label for="system-input">系统提示（可选）</label>
+          <textarea id="system-input" rows="2" maxlength="2000"
+                    placeholder="例如：你是一个简洁的中文助手。"
+                    aria-label="系统提示，可选"></textarea>
+          <p class="field-hint">会作为 system 消息放在对话最前面；留空则不发送。</p>
+        </div>
+        <div class="field field-actions">
+          <button id="params-reset" class="btn btn-ghost" type="button">重置默认</button>
+          <span class="field-hint" id="params-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </details>
+
+    <main id="log" class="log" role="log" aria-live="polite" aria-relevant="additions"
+          aria-label="对话记录" tabindex="0">
+      <div class="empty" id="empty-state">
+        <p class="empty-title">开始一段对话</p>
+        <p class="empty-sub">
+          模型在浏览器 Worker 里本地推理，消息不会离开本机。首次打开需下载约 15.7 MB 量化权重，
+          之后走浏览器缓存。Enter 发送，Shift+Enter 换行。
+        </p>
+      </div>
+    </main>
+
+    <button id="jump-bottom" class="jump" type="button" hidden aria-label="滚动到对话底部">↓ 回到底部</button>
+
+    <div class="license" role="note" aria-label="模型许可">
+      <span class="license-tag">模型许可</span>
+      <span class="license-text">
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
+        · 上游 <a href="https://github.com/deng-cn/MiniYuanYuan" target="_blank" rel="noopener noreferrer">Deng</a>
+        · <strong>仅限非商业用途</strong> · 经 GSQ-RCO 量化修改 · 页面代码 Apache-2.0
+      </span>
+    </div>
+
+    <footer class="composer">
+      <div class="composer-box">
+        <textarea id="input" rows="1" maxlength="8000"
+                  placeholder="输入消息…（Enter 发送）"
+                  aria-label="消息输入框"></textarea>
+        <button id="send" class="btn btn-primary" type="button" aria-label="发送消息">发送</button>
+        <button id="stop" class="btn btn-danger" type="button" hidden aria-label="停止生成">停止</button>
+      </div>
+      <div class="composer-meta">
+        <span id="composer-hint">Enter 发送 · Shift+Enter 换行</span>
+        <span class="composer-actions">
+          <span id="char-count" class="char-count" aria-hidden="true"></span>
+          <button id="clear" class="link-btn" type="button" aria-label="清空当前会话">清空会话</button>
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
