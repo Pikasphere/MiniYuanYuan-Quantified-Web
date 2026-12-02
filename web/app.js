@@ -159,6 +159,9 @@ function hideProgress() {
 }
 
 function renderModelInfo(info) {
+  if (el.modelinfo) {
+    el.modelinfo.dataset.ready = info ? 'true' : 'false';
+  }
   if (!info) {
     el.infoModel.textContent = '—';
     el.infoBpp.textContent = '—';
@@ -883,7 +886,51 @@ function clearConversation() {
 /* 初始化                                                              */
 /* ------------------------------------------------------------------ */
 
+function bindSettings() {
+  const settings = el.settings;
+  if (!settings) {
+    return;
+  }
+  // 点击面板外部 / 按 Esc 关闭设置
+  document.addEventListener('click', (event) => {
+    if (settings.open && !settings.contains(event.target)) {
+      settings.open = false;
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && settings.open) {
+      settings.open = false;
+      const trigger = settings.querySelector('summary');
+      if (trigger) {
+        trigger.focus();
+      }
+    }
+  });
+  if (el.settingsClose) {
+    el.settingsClose.addEventListener('click', () => {
+      settings.open = false;
+      const trigger = settings.querySelector('summary');
+      if (trigger) {
+        trigger.focus();
+      }
+    });
+  }
+
+  // 示例提示：点击填入输入框（不自动发送）
+  const suggestions = document.querySelectorAll('[data-prompt]');
+  for (const button of suggestions) {
+    button.addEventListener('click', () => {
+      el.input.value = button.dataset.prompt || '';
+      autosize();
+      updateCharCount();
+      el.input.focus();
+    });
+  }
+}
+
 function bind() {
+  bindSettings();
+
   el.input.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter') {
       return;
@@ -950,6 +997,9 @@ function init() {
   el.progress = $('progress');
   el.progressFill = $('progress-fill');
   el.reload = $('reload');
+  el.settings = $('settings');
+  el.settingsClose = $('settings-close');
+  el.modelinfo = $('modelinfo');
   el.infoModel = $('info-model');
   el.infoBpp = $('info-bpp');
   el.infoBytes = $('info-bytes');

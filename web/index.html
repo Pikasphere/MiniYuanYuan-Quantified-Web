@@ -4,21 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0f14">
   <meta name="description" content="MiniYuanYuan 30.34M MoE 2.5bpp 纯前端推理：模型下载、反量化与生成全部在浏览器 Worker 内完成，零后端。">
   <title>MiniYuanYuan · 30M 2.5bpp 纯前端</title>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313191f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235eead4'%3E%E5%85%83%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1319'/%3E%3Cg fill='none' stroke='%237dd3c0' stroke-width='1.5'%3E%3Cellipse cx='16' cy='16' rx='11.4' ry='4.5' transform='rotate(58 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='11.4' ry='4.5' transform='rotate(-58 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%237dd3c0'/%3E%3C/svg%3E">
 </head>
 <body>
   <div class="app" id="app">
 
     <header class="topbar">
       <div class="brand">
-        <span class="logo" aria-hidden="true">元</span>
-        <div class="brand-text">
-          <h1>MiniYuanYuan</h1>
-          <p class="sub">30.34M MoE · 2.5bpp · 浏览器内推理</p>
-        </div>
+        <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" focusable="false">
+          <ellipse cx="12" cy="12" rx="8.8" ry="3.5" transform="rotate(58 12 12)" stroke="currentColor" stroke-width="1.4"/>
+          <ellipse cx="12" cy="12" rx="8.8" ry="3.5" transform="rotate(-58 12 12)" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="12" cy="12" r="1.9" fill="currentColor"/>
+        </svg>
+        <span class="wordmark">MiniYuanYuan</span>
+        <span class="brand-meta">30M · 2.5bpp</span>
       </div>
 
       <div class="statusbar" id="statusbar" role="status" aria-live="polite" aria-atomic="true">
@@ -30,8 +33,107 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="reload" class="btn btn-ghost" type="button"
-                title="重新创建 Worker 并重新加载模型">重新加载</button>
+        <details class="settings" id="settings">
+          <summary class="settings-trigger" aria-label="模型与参数设置" title="模型与参数设置">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="M2 4.6h6.2M11.4 4.6H14M2 8h2.4M6.8 8H14M2 11.4h7.6M12.8 11.4H14"/>
+              <circle cx="9.4" cy="4.6" r="1.35" fill="currentColor" stroke="none"/>
+              <circle cx="5.4" cy="8" r="1.35" fill="currentColor" stroke="none"/>
+              <circle cx="11.2" cy="11.4" r="1.35" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="btn-label">设置</span>
+          </summary>
+
+          <div class="settings-panel" role="group" aria-label="模型与参数设置">
+            <div class="settings-head">
+              <div>
+                <p class="settings-title">模型与参数</p>
+                <p class="settings-sub">全部在本机推理，提示与生成内容不会离开浏览器</p>
+              </div>
+              <button id="settings-close" class="icon-btn" type="button" aria-label="关闭设置" title="关闭">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <path d="M4 4l8 8M12 4l-8 8"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="modelinfo" id="modelinfo" aria-label="模型信息">
+              <div class="stat">
+                <span class="stat-label">模型</span>
+                <span class="stat-value" id="info-model">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">量化</span>
+                <span class="stat-value" id="info-bpp">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">体积</span>
+                <span class="stat-value" id="info-bytes">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">词表</span>
+                <span class="stat-value" id="info-vocab">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">后端</span>
+                <span class="stat-value" id="info-backend">—</span>
+              </div>
+            </div>
+
+            <div class="params" id="params" aria-label="采样参数">
+              <div class="params-head">
+                <span class="params-title">采样参数</span>
+                <span class="params-summary" id="params-summary">T 0.7 · p 0.90 · 128 · ctx 4</span>
+              </div>
+              <div class="params-grid">
+                <div class="field">
+                  <label for="temp-range">temperature <output id="temp-val" for="temp-range">0.7</output></label>
+                  <input id="temp-range" type="range" min="0" max="2" step="0.1" value="0.7"
+                         aria-label="temperature，采样温度，范围 0 到 2">
+                  <p class="field-hint">越低越确定，越高越随机。</p>
+                </div>
+                <div class="field">
+                  <label for="topp-range">top_p <output id="topp-val" for="topp-range">0.90</output></label>
+                  <input id="topp-range" type="range" min="0.05" max="1" step="0.05" value="0.9"
+                         aria-label="top_p，核采样概率阈值，范围 0.05 到 1">
+                  <p class="field-hint">只从累计概率前 p 的词里采样。</p>
+                </div>
+                <div class="field">
+                  <label for="maxtok-input">max_tokens <output id="maxtok-val" for="maxtok-input">128</output></label>
+                  <input id="maxtok-input" type="number" min="1" max="512" step="1" value="128" inputmode="numeric"
+                         aria-label="max_tokens，单次回复最大 token 数">
+                  <p class="field-hint">单次回复上限，1–512。</p>
+                </div>
+                <div class="field">
+                  <label for="ctx-input">上下文长度 <output id="ctx-val" for="ctx-input">4</output></label>
+                  <input id="ctx-input" type="number" min="1" max="20" step="1" value="4" inputmode="numeric"
+                         aria-label="上下文长度，携带最近多少轮对话">
+                  <p class="field-hint">随请求携带最近 N 轮对话（1–20）。</p>
+                </div>
+                <div class="field field-wide">
+                  <label for="system-input">系统提示（可选）</label>
+                  <textarea id="system-input" rows="2" maxlength="2000"
+                            placeholder="例如：你是一个简洁的中文助手。"
+                            aria-label="系统提示，可选"></textarea>
+                  <p class="field-hint">作为 system 消息放在对话最前面；留空则不发送。</p>
+                </div>
+                <div class="field field-actions">
+                  <button id="params-reset" class="btn btn-ghost" type="button">重置默认</button>
+                  <span class="field-hint" id="params-status" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <button id="reload" class="icon-btn" type="button"
+                title="重新创建 Worker 并重新加载模型" aria-label="重新加载模型">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M13.1 8a5.1 5.1 0 1 1-1.5-3.6"/>
+            <path d="M13.5 2.9v3.3H10.2"/>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -39,109 +141,84 @@
       <div class="progress-fill" id="progress-fill"></div>
     </div>
 
-    <div class="modelinfo" id="modelinfo" aria-label="模型信息">
-      <div class="stat">
-        <span class="stat-label">模型</span>
-        <span class="stat-value" id="info-model">—</span>
-      </div>
-      <div class="stat">
-        <span class="stat-label">量化</span>
-        <span class="stat-value" id="info-bpp">—</span>
-      </div>
-      <div class="stat">
-        <span class="stat-label">体积</span>
-        <span class="stat-value" id="info-bytes">—</span>
-      </div>
-      <div class="stat">
-        <span class="stat-label">词表</span>
-        <span class="stat-value" id="info-vocab">—</span>
-      </div>
-      <div class="stat">
-        <span class="stat-label">后端</span>
-        <span class="stat-value" id="info-backend">—</span>
-      </div>
-    </div>
-
     <div id="banner" class="banner" role="alert" hidden>
-      <span class="banner-icon" aria-hidden="true">!</span>
+      <svg class="banner-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor"
+           stroke-width="1.5" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="8" r="6.2"/>
+        <path d="M8 4.9v3.4" stroke-linecap="round"/>
+        <circle cx="8" cy="11.1" r="0.85" fill="currentColor" stroke="none"/>
+      </svg>
       <span class="banner-text" id="banner-text"></span>
-      <button id="banner-action" class="btn btn-ghost" type="button" hidden></button>
-      <button id="banner-close" class="icon-btn" type="button" aria-label="关闭提示">×</button>
+      <button id="banner-action" class="btn btn-ghost btn-sm" type="button" hidden></button>
+      <button id="banner-close" class="icon-btn icon-btn-sm" type="button" aria-label="关闭提示" title="关闭">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
     </div>
-
-    <details class="params" id="params">
-      <summary>
-        <span class="params-title">参数设置</span>
-        <span class="params-summary" id="params-summary">T 0.7 · p 0.90 · 128</span>
-      </summary>
-      <div class="params-grid">
-        <div class="field">
-          <label for="temp-range">temperature <output id="temp-val" for="temp-range">0.7</output></label>
-          <input id="temp-range" type="range" min="0" max="2" step="0.1" value="0.7"
-                 aria-label="temperature，采样温度，范围 0 到 2">
-          <p class="field-hint">越低越确定，越高越随机。</p>
-        </div>
-        <div class="field">
-          <label for="topp-range">top_p <output id="topp-val" for="topp-range">0.90</output></label>
-          <input id="topp-range" type="range" min="0.05" max="1" step="0.05" value="0.9"
-                 aria-label="top_p，核采样概率阈值，范围 0.05 到 1">
-          <p class="field-hint">只从累计概率前 p 的词里采样。</p>
-        </div>
-        <div class="field">
-          <label for="maxtok-input">max_tokens <output id="maxtok-val" for="maxtok-input">128</output></label>
-          <input id="maxtok-input" type="number" min="1" max="512" step="1" value="128" inputmode="numeric"
-                 aria-label="max_tokens，单次回复最大 token 数">
-          <p class="field-hint">单次回复上限，1–512。</p>
-        </div>
-        <div class="field">
-          <label for="ctx-input">上下文长度 <output id="ctx-val" for="ctx-input">4</output></label>
-          <input id="ctx-input" type="number" min="1" max="20" step="1" value="4" inputmode="numeric"
-                 aria-label="上下文长度，携带最近多少轮对话">
-          <p class="field-hint">随请求携带最近 N 轮对话（1–20）。</p>
-        </div>
-        <div class="field field-wide">
-          <label for="system-input">系统提示（可选）</label>
-          <textarea id="system-input" rows="2" maxlength="2000"
-                    placeholder="例如：你是一个简洁的中文助手。"
-                    aria-label="系统提示，可选"></textarea>
-          <p class="field-hint">会作为 system 消息放在对话最前面；留空则不发送。</p>
-        </div>
-        <div class="field field-actions">
-          <button id="params-reset" class="btn btn-ghost" type="button">重置默认</button>
-          <span class="field-hint" id="params-status" role="status" aria-live="polite"></span>
-        </div>
-      </div>
-    </details>
 
     <main id="log" class="log" role="log" aria-live="polite" aria-relevant="additions"
           aria-label="对话记录" tabindex="0">
       <div class="empty" id="empty-state">
-        <p class="empty-title">开始一段对话</p>
-        <p class="empty-sub">
-          模型在浏览器 Worker 里本地推理，消息不会离开本机。首次打开需下载约 15.7 MB 量化权重，
-          之后走浏览器缓存。Enter 发送，Shift+Enter 换行。
-        </p>
+        <div class="hero-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none">
+            <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(58 12 12)" stroke="currentColor" stroke-width="1.3"/>
+            <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-58 12 12)" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+          </svg>
+        </div>
+        <h1 class="empty-title">在浏览器里，和一个小模型聊聊</h1>
+        <p class="empty-sub">30.34M MoE · 2.5bpp。下载、反量化与生成都在本机完成，消息不会离开设备。</p>
+        <div class="suggestions" role="group" aria-label="示例提示">
+          <button type="button" class="suggestion" data-prompt="你好，介绍一下你自己">
+            <span class="suggestion-text">你好，介绍一下你自己</span>
+            <svg class="suggestion-arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor"
+                 stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4.5 11.5l7-7M6.2 4.5h5.3v5.3"/>
+            </svg>
+          </button>
+          <button type="button" class="suggestion" data-prompt="用一句话解释什么是量化">
+            <span class="suggestion-text">用一句话解释什么是量化</span>
+            <svg class="suggestion-arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor"
+                 stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4.5 11.5l7-7M6.2 4.5h5.3v5.3"/>
+            </svg>
+          </button>
+          <button type="button" class="suggestion" data-prompt="讲一个机器人的小故事">
+            <span class="suggestion-text">讲一个机器人的小故事</span>
+            <svg class="suggestion-arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor"
+                 stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4.5 11.5l7-7M6.2 4.5h5.3v5.3"/>
+            </svg>
+          </button>
+        </div>
+        <p class="empty-hint">Enter 发送 · Shift+Enter 换行 · 首次打开需下载约 15.7 MB 权重</p>
       </div>
     </main>
 
-    <button id="jump-bottom" class="jump" type="button" hidden aria-label="滚动到对话底部">↓ 回到底部</button>
-
-    <div class="license" role="note" aria-label="模型许可">
-      <span class="license-tag">模型许可</span>
-      <span class="license-text">
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
-        · 上游 <a href="https://github.com/deng-cn/MiniYuanYuan" target="_blank" rel="noopener noreferrer">Deng</a>
-        · <strong>仅限非商业用途</strong> · 经 GSQ-RCO 量化修改 · 页面代码 Apache-2.0
-      </span>
-    </div>
+    <button id="jump-bottom" class="jump" type="button" hidden aria-label="滚动到对话底部">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3.5v9M4.6 9.1 8 12.5l3.4-3.4"/></svg>
+      <span>回到底部</span>
+    </button>
 
     <footer class="composer">
       <div class="composer-box">
         <textarea id="input" rows="1" maxlength="8000"
-                  placeholder="输入消息…（Enter 发送）"
+                  placeholder="输入消息，和模型聊聊…（Enter 发送）"
                   aria-label="消息输入框"></textarea>
-        <button id="send" class="btn btn-primary" type="button" aria-label="发送消息">发送</button>
-        <button id="stop" class="btn btn-danger" type="button" hidden aria-label="停止生成">停止</button>
+        <div class="composer-buttons">
+          <button id="stop" class="btn btn-stop" type="button" hidden aria-label="停止生成" title="停止生成">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+              <rect x="3.6" y="3.6" width="8.8" height="8.8" rx="1.6"/>
+            </svg>
+          </button>
+          <button id="send" class="btn btn-send" type="button" aria-label="发送消息" title="发送">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M10 15.2V4.8M5.4 9.4 10 4.8l4.6 4.6"/>
+            </svg>
+          </button>
+        </div>
       </div>
       <div class="composer-meta">
         <span id="composer-hint">Enter 发送 · Shift+Enter 换行</span>
@@ -152,8 +229,21 @@
       </div>
     </footer>
 
+    <footer class="license" role="note" aria-label="模型与代码许可">
+      <span class="license-item">代码 <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0</a></span>
+      <span class="license-dot" aria-hidden="true">·</span>
+      <span class="license-item">模型 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>（上游 <a href="https://github.com/deng-cn/MiniYuanYuan" target="_blank" rel="noopener noreferrer">Deng</a>）</span>
+      <span class="license-dot" aria-hidden="true">·</span>
+      <span class="license-item license-strong">仅限非商业用途</span>
+      <span class="license-dot" aria-hidden="true">·</span>
+      <span class="license-item">经 GSQ-RCO 量化修改</span>
+    </footer>
+
   </div>
 
+  <noscript>
+    <p class="noscript">这个页面需要 JavaScript 与 Web Worker 才能在浏览器里本地运行模型。</p>
+  </noscript>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

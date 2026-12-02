@@ -21,17 +21,48 @@ npm install          # 只装 devDependency：esbuild（仅打包用）
 `python3 -m http.server 8010`（`model/` 用软链，不复制 15.7 MB 权重）。
 没有 COOP/COEP 需求，也不需要任何后端进程。
 
+## 界面结构（2026-12-01 视觉重做）
+
+方向：克制、干净、有层次；不堆渐变、不用汉字当图标。
+
+- **顶栏**：内联 SVG 轨道标识（`currentColor`，22px）+ 文字 wordmark「MiniYuanYuan」+ 模型规格；
+  中间是状态胶囊（加载/就绪、tok/s、提示 token 数）；右侧是「设置」与「重新加载」图标按钮。
+  favicon 换成同一几何图形的 data-URI SVG，不再含汉字。
+- **设置面板**：模型信息（模型/量化/体积/词表/后端）与采样参数收进 `<details>` 次级面板，
+  桌面为右上浮层、≤640px 为全屏 sheet，默认收起，不占首屏；Esc / 点击外部 / 关闭按钮均可关闭。
+- **空状态**：品牌 hero（标识 + 标题 + 一句话 + 3 个可点击示例提示）；点击示例只填入输入框并聚焦，
+  不自动发送。
+- **对话流**：单列、内容列 `max-width: 920px` 居中；助手消息是无边框正文 + 状态点，用户消息是
+  低饱和色块；句末显示 token 统计与复制按钮；对话区独立滚动，输入区吸底。
+- **输入区**：圆角输入框 + 圆形发送/停止按钮；下方一行轻量提示与「清空会话」；
+  许可行缩成页脚 10.5px 小字，口径不变。
+- **视觉体系**：深色三级层次（`--bg` / `--panel` / `--panel-2`）、8pt 间距、12–25px 字号阶梯、
+  8–18px 圆角、低饱和 teal 强调色；hover/active/focus-visible/流式光标/骨架 shimmer 均为
+  ≤200ms 过渡，并遵循 `prefers-reduced-motion`。
+- **移动端**：390×844 与 375px 无横向溢出，输入框在安全区内吸底，设置面板改为全屏；
+  字体只用系统字体栈，不引外部字体/CDN。
+
+截图（Chrome headless，mock 模式，1280×900 与 390×844@2x）：
+
+![桌面空状态](screenshots/desktop-empty.png)
+
+![桌面对话](screenshots/desktop-chat.png)
+
+![桌面设置面板](screenshots/desktop-settings.png)
+
+![移动端空状态](screenshots/mobile-empty.png)
+
 ## 页面功能
 
-- 流式对话：Worker `postMessage` 协议（`docs/web_format.md` §7），逐 token 渲染 + 光标动画。
+- 流式对话：Worker `postMessage` 协议（`docs/web_format.md` §7），逐 token 渲染 + 细竖线光标。
 - 状态栏：`下载模型 x/15.7 MB → 反量化 x/120 → 就绪`，完成后显示 `tok/s` 与提示 token 数。
-- 模型信息：model_key、bpp、体积、词表大小、后端。
+- 模型信息：model_key、bpp、体积、词表大小、后端；加载中显示骨架微光。
 - 参数面板：temperature / top_p / max_tokens / 上下文长度（携带最近 N 轮）/ 系统提示；
   localStorage 持久化，可重置默认。
 - 停止生成（`abort`，保留已生成部分；预填充阶段停止会显示「已停止，尚未生成内容」）、
   清空会话、复制回复、错误横幅 + 重试这一轮、自动滚动、IME 组字保护、移动端布局。
-- 许可横幅：CC BY-NC 4.0、上游 Deng（https://github.com/deng-cn/MiniYuanYuan）、
-  仅限非商业用途、经 GSQ-RCO 量化修改；页面代码 Apache-2.0（见仓库 `LICENSE`）。
+- 许可行：代码 Apache-2.0、模型 CC BY-NC 4.0、上游 Deng（https://github.com/deng-cn/MiniYuanYuan）、
+  仅限非商业用途、经 GSQ-RCO 量化修改。
 
 ## 构建产物
 
@@ -106,7 +137,10 @@ elapsed_sec: 0.90
 
 - mock：加载序列 `下载→反量化→就绪`、两轮对话、停止（保留部分）、清空、参数持久化、
   375px 无横向溢出、console/page error 为空、网络请求全部同源且无 `/api`。
-- 真实模型：`ready` ≈0.25 s（本机 localhost），生成 20–25 tok/s，`stats` 显示正常；
+- 重做后 mock 交互回归：示例提示填入输入框、设置面板展开/Esc 关闭、temperature 修改与刷新持久化、
+  发送→流式→停止→清空、390×844 与 375px 无横向溢出、输入框在视口内、设置面板全屏不溢出、
+  console 与网络检查全过。
+- 真实模型：`ready` ≈0.2 s（本机 localhost），生成 20–25 tok/s，状态文案 `就绪 · cpu`；
   停止与「尚未生成内容」提示正常。
 - 加载失败：`?model=` 指向不存在文件 → 红色横幅（含 HTTP 404 原因）、发送按钮禁用。
 - `tests/e2e.html`：`--virtual-time-budget=180000 --dump-dom` → `E2E-DONE`，8 token。
